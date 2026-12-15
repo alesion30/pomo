@@ -827,10 +827,6 @@ select.category-field:focus-visible {
   width: 100%;
 }
 
-.break-due-head {
-  min-height: 102px;
-}
-
 .break-due-intent {
   flex: 1;
   min-height: 0;

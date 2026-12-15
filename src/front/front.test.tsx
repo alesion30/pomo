@@ -114,4 +114,22 @@ describe("BreakEnd", () => {
       [{ type: "discardBreak" }],
     ]);
   });
+  it("extends the break through Commands", () => {
+    const dispatch = vi.fn<(command: Command) => void>();
+    render(
+      <BreakEnd
+        state={breakState}
+        now={300_000}
+        dispatch={dispatch}
+        categories={[]}
+        colors={{}}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("front-plus5"));
+    fireEvent.click(screen.getByTestId("front-minus5"));
+    expect(dispatch.mock.calls).toEqual([
+      [{ type: "adjust", deltaSec: 300 }],
+      [{ type: "adjust", deltaSec: -300 }],
+    ]);
+  });
 });

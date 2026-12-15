@@ -45,10 +45,26 @@ export function BreakEnd({
       <div className="topbar due-topbar">
         <CycleDots done={state.streak.completed} />
       </div>
-      <div className="due-head break-due-head">
+      <div className="due-head">
         <h1 className="due-title">休憩終了</h1>
         <Clock time={view(state.timer, now)} />
         <div className="clock-caption">超過</div>
+        <div className="adjust">
+          <button
+            type="button"
+            data-testid="front-minus5"
+            onClick={() => dispatch({ type: "adjust", deltaSec: -300 })}
+          >
+            −5分
+          </button>
+          <button
+            type="button"
+            data-testid="front-plus5"
+            onClick={() => dispatch({ type: "adjust", deltaSec: 300 })}
+          >
+            +5分
+          </button>
+        </div>
       </div>
       <div className="break-due-intent">
         <p className="intent-label">次の集中</p>
