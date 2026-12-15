@@ -53,4 +53,17 @@ describe("phase due main window", () => {
     await browser.pause(1_000);
     expect(onScreen()).toBe(true);
   });
+
+  it("extends a break from break end", async () => {
+    const plus5 = $("[data-testid='front-plus5']");
+    await plus5.waitForExist({ timeout: 20_000 });
+    expect(
+      await $("[data-testid='front-screen']").getAttribute("data-screen"),
+    ).toBe("break-end");
+    await plus5.click();
+    await expect($("[data-testid='popover']")).toHaveAttribute(
+      "data-tone",
+      "break",
+    );
+  });
 });
