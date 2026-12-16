@@ -40,9 +40,12 @@ pub fn truncate_label(label: &str, max_width: usize) -> String {
     result
 }
 
+/// 休憩中の ☕ とそろえて、文字ではなく絵文字にする。
+pub const IDLE_TITLE: &str = "🍅";
+
 pub fn format_title(schedule: Option<&Schedule>, now: i64) -> String {
     let Some(s) = schedule else {
-        return "pomo".into();
+        return IDLE_TITLE.into();
     };
     // 残りは切り上げ、超過は切り捨てにして、ポップオーバーの表示とそろえる。
     let seconds = if now >= s.planned_end {

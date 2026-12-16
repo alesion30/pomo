@@ -170,7 +170,7 @@ pub fn run() {
                 let _ = window.hide();
             }
         })
-        .manage(TrayTitle(Mutex::new("pomo".into())))
+        .manage(TrayTitle(Mutex::new(schedule::IDLE_TITLE.into())))
         .manage(ActiveSchedule(Mutex::new(None)))
         .manage(Mutex::new(panel::DuePresentation::default()))
         .manage(store::StateStore::new(paths::data_dir()))
@@ -213,7 +213,7 @@ pub fn run() {
             #[cfg(debug_assertions)]
             debug::start(app.handle().clone(), data_dir.join("debug.sock"));
             let _tray = TrayIconBuilder::with_id("main")
-                .title("pomo")
+                .title(schedule::IDLE_TITLE)
                 .on_tray_icon_event(|tray, event| {
                     if let TrayIconEvent::Click {
                         button: MouseButton::Left,
