@@ -16,7 +16,7 @@ describe("pomo boot", () => {
     );
     assert.equal(
       execFileSync("scripts/pomoctl", ["title"], { encoding: "utf8" }).trim(),
-      "pomo",
+      "🍅",
     );
     const output = process.env.POMO_SHOT_DIR ?? "e2e/out";
     mkdirSync(output, { recursive: true });

@@ -40,9 +40,12 @@ pub fn truncate_label(label: &str, max_width: usize) -> String {
     result
 }
 
+/// メニューバーの先頭に常に出す印。予定がないときはこれだけを出す。
+pub const ICON: &str = "🍅";
+
 pub fn format_title(schedule: Option<&Schedule>, now: i64) -> String {
     let Some(s) = schedule else {
-        return "pomo".into();
+        return ICON.into();
     };
     // 残りは切り上げ、超過は切り捨てにして、ポップオーバーの表示とそろえる。
     let seconds = if now >= s.planned_end {
@@ -51,7 +54,7 @@ pub fn format_title(schedule: Option<&Schedule>, now: i64) -> String {
         (s.planned_end - now + 999) / 1000
     };
     let time = format!("{:02}:{:02}", seconds / 60, seconds % 60);
-    match s.kind {
+    let body = match s.kind {
         ScheduleKind::Focus => {
             let time = if now >= s.planned_end {
                 format!("+{time}")
@@ -66,7 +69,8 @@ pub fn format_title(schedule: Option<&Schedule>, now: i64) -> String {
             }
         }
         _ => format!("☕ {}{time}", if now >= s.planned_end { "+" } else { "" }),
-    }
+    };
+    format!("{ICON} {body}")
 }
 
 #[derive(Default)]
@@ -124,25 +128,25 @@ mod tests {
     fn formats_overtime() {
         assert_eq!(
             format_title(Some(&sample(ScheduleKind::Focus)), 244_000),
-            "作業 - +03:04"
+            "🍅 作業 - +03:04"
         );
     }
     #[test]
     fn remaining_rounds_up_like_the_popover() {
         let s = sample(ScheduleKind::Focus);
-        assert_eq!(format_title(Some(&s), 0), "作業 - 01:00");
-        assert_eq!(format_title(Some(&s), 500), "作業 - 01:00");
-        assert_eq!(format_title(Some(&s), 1_000), "作業 - 00:59");
-        assert_eq!(format_title(Some(&s), 60_000), "作業 - +00:00");
+        assert_eq!(format_title(Some(&s), 0), "🍅 作業 - 01:00");
+        assert_eq!(format_title(Some(&s), 500), "🍅 作業 - 01:00");
+        assert_eq!(format_title(Some(&s), 1_000), "🍅 作業 - 00:59");
+        assert_eq!(format_title(Some(&s), 60_000), "🍅 作業 - +00:00");
     }
     #[test]
     fn shows_time_only_without_title_and_keeps_break_format() {
         let mut s = sample(ScheduleKind::Focus);
         s.label.clear();
-        assert_eq!(format_title(Some(&s), 0), "01:00");
+        assert_eq!(format_title(Some(&s), 0), "🍅 01:00");
         assert_eq!(
             format_title(Some(&sample(ScheduleKind::ShortBreak)), 0),
-            "☕ 01:00"
+            "🍅 ☕ 01:00"
         );
     }
     #[test]

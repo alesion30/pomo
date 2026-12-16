@@ -23,9 +23,9 @@ describe("timer", () => {
       await browser.$('[data-testid="popover"]').getAttribute("data-tone"),
       "focus",
     );
-    // メニューバーは「タイトル - 残り時間」の順に出す。
+    // メニューバーは「🍅 タイトル - 残り時間」の順に出す。
     await browser.waitUntil(() =>
-      /^E2E task - \d\d:\d\d$/.test(
+      /^🍅 E2E task - \d\d:\d\d$/.test(
         execFileSync("scripts/pomoctl", ["title"], { encoding: "utf8" }).trim(),
       ),
     );
