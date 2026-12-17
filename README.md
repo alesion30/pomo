@@ -29,6 +29,8 @@ pnpm install
 pnpm tauri dev
 ```
 
+アプリアイコンの原本は `src-tauri/icons/icon.svg` です。変えたら `pnpm tauri icon src-tauri/icons/icon.svg` で `src-tauri/icons/` の画像を作り直し、一緒にできる `android/`・`ios/`・`64x64.png` は使わないので消してください。
+
 ## 動作確認
 
 デバッグ版をビルドしてから、E2E テストを動かします。E2E はセッションの記録と `config.json` を書き換えるので、`XDG_DATA_HOME` と `XDG_CONFIG_HOME` に使い捨てのディレクトリを渡します。区切りや超過を待つ spec があるので、`POMO_TIME_SCALE=60` で時間を 60 倍に縮めます（25 分の集中が 25 秒になります）。
