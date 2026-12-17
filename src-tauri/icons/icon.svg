@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The source of the app icons: `pnpm tauri icon src-tauri/icons/icon.svg` renders every file next to it. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <!-- Seen only where macOS shows the .icns as drawn; newer releases replace the plate with their own. -->
+  <rect x="100" y="110" width="824" height="824" rx="185" fill="#000" opacity="0.4" filter="url(#shadow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#fff"/>
+  <!-- Without this edge, macOS shades the artwork when it redraws the plate. -->
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="3"/>
+  <!-- The colors are the tomato, leaf and tomato-dusk variables in src/app.css. -->
+  <g stroke="#5A1E13" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 378 C590 340 728 372 732 528 C736 668 634 738 512 738 C390 738 288 668 292 528 C296 372 434 340 512 378 Z" fill="#FF6A55"/>
+    <path d="M372 540 Q372 470 422 432" fill="none" stroke="#FFF6F2" stroke-width="22"/>
+    <path d="M512 384 Q528 330 560 296" fill="none" stroke-width="48"/>
+    <path d="M512 384 Q528 330 560 296" fill="none" stroke="#45D19B" stroke-width="14"/>
+    <path d="M512 350 L450 338 L386 380 L456 400 L422 458 L498 426 L512 482 L526 426 L602 458 L568 400 L638 380 L574 338 Z" fill="#45D19B"/>
+  </g>
+</svg>
