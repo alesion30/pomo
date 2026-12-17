@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <!-- The source of the app icons: `pnpm tauri icon src-tauri/icons/icon.svg` renders every file next to it. -->
+  <title>pomo</title>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="10"/>
